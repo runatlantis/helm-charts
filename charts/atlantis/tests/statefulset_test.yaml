@@ -1211,6 +1211,27 @@ tests:
             periodSeconds: 10
             successThreshold: 2
             timeoutSeconds: 1
+  - it: livenessProbe path
+    template: statefulset.yaml
+    set:
+      livenessProbe:
+        path: /custom-healthz
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].livenessProbe.httpGet.path
+          value: /custom-healthz
+  - it: readinessProbe path
+    template: statefulset.yaml
+    set:
+      readinessProbe:
+        path: /readyz
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].readinessProbe.httpGet.path
+          value: /readyz
+      - equal:
+          path: spec.template.spec.containers[0].livenessProbe.httpGet.path
+          value: /healthz
   - it: podTemplate
     template: statefulset.yaml
     set:

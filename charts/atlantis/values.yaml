@@ -312,6 +312,8 @@ commonLabels: {}
 
 livenessProbe:
   enabled: true
+  # -- HTTP path for the liveness probe.
+  path: /healthz
   # -- We only need to check every 60s since Atlantis is not a high-throughput service.
   periodSeconds: 60
   initialDelaySeconds: 5
@@ -322,6 +324,9 @@ livenessProbe:
 
 readinessProbe:
   enabled: true
+  # -- HTTP path for the readiness probe.
+  # `/readyz` (Atlantis v0.44.0+) also checks the locking backend, e.g. Redis, and returns 503 when it is unreachable.
+  path: /healthz
   periodSeconds: 60
   initialDelaySeconds: 5
   timeoutSeconds: 5

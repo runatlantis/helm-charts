@@ -337,6 +337,7 @@ To run with `readOnlyRootFilesystem`, see the [read-only root filesystem guide](
 | livenessProbe.enabled | bool | `true` |  |
 | livenessProbe.failureThreshold | int | `5` |  |
 | livenessProbe.initialDelaySeconds | int | `5` |  |
+| livenessProbe.path | string | `"/healthz"` | HTTP path for the liveness probe. |
 | livenessProbe.periodSeconds | int | `60` | We only need to check every 60s since Atlantis is not a high-throughput service. |
 | livenessProbe.scheme | string | `"HTTP"` |  |
 | livenessProbe.successThreshold | int | `1` |  |
@@ -362,6 +363,7 @@ To run with `readOnlyRootFilesystem`, see the [read-only root filesystem guide](
 | readinessProbe.enabled | bool | `true` |  |
 | readinessProbe.failureThreshold | int | `5` |  |
 | readinessProbe.initialDelaySeconds | int | `5` |  |
+| readinessProbe.path | string | `"/healthz"` | HTTP path for the readiness probe. `/readyz` (Atlantis v0.44.0+) also checks the locking backend, e.g. Redis, and returns 503 when it is unreachable. |
 | readinessProbe.periodSeconds | int | `60` |  |
 | readinessProbe.scheme | string | `"HTTP"` |  |
 | readinessProbe.successThreshold | int | `1` |  |
