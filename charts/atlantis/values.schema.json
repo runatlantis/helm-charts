@@ -472,10 +472,11 @@
           "default": 5
         },
         "scheme": {
-          "description": "The URI scheme used for the request. The only supported schemes are http and https.",
+          "description": "The URI scheme used for the request, `HTTP` or `HTTPS`. When empty, `HTTPS` is used if `tlsSecretName` is set and `HTTP` otherwise.",
           "type": "string",
-          "default": "HTTP",
+          "default": "",
           "enum": [
+            "",
             "HTTP",
             "HTTPS"
           ]
@@ -523,10 +524,11 @@
           "default": 5
         },
         "scheme": {
-          "description": "The URI scheme used for the request. The only supported schemes are http and https.",
+          "description": "The URI scheme used for the request, `HTTP` or `HTTPS`. When empty, `HTTPS` is used if `tlsSecretName` is set and `HTTP` otherwise.",
           "type": "string",
-          "default": "HTTP",
+          "default": "",
           "enum": [
+            "",
             "HTTP",
             "HTTPS"
           ]

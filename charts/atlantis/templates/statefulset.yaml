@@ -571,7 +571,7 @@ spec:
             httpGet:
               path: {{ .Values.livenessProbe.path }}
               port: {{ include "atlantis.containerPort" . }}
-              scheme: {{ .Values.livenessProbe.scheme }}
+              scheme: {{ .Values.livenessProbe.scheme | default (include "atlantis.url.scheme" . | upper) }}
             initialDelaySeconds: {{ .Values.livenessProbe.initialDelaySeconds }}
             periodSeconds: {{ .Values.livenessProbe.periodSeconds }}
             timeoutSeconds: {{ .Values.livenessProbe.timeoutSeconds }}
@@ -583,7 +583,7 @@ spec:
             httpGet:
               path: {{ .Values.readinessProbe.path }}
               port: {{ include "atlantis.containerPort" . }}
-              scheme: {{ .Values.readinessProbe.scheme }}
+              scheme: {{ .Values.readinessProbe.scheme | default (include "atlantis.url.scheme" . | upper) }}
             initialDelaySeconds: {{ .Values.readinessProbe.initialDelaySeconds }}
             periodSeconds: {{ .Values.readinessProbe.periodSeconds }}
             timeoutSeconds: {{ .Values.readinessProbe.timeoutSeconds }}
