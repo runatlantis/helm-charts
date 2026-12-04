@@ -730,6 +730,15 @@ initConfig:
   sizeLimit: 300Mi
   # -- Security context for the container.
   containerSecurityContext: {}
+  # -- Resources for the init-config container, e.g. when a ResourceQuota requires every container to set cpu and memory.
+  # Check values.yaml for examples.
+  resources: {}
+  # resources:
+  #   requests:
+  #     cpu: 100m
+  #     memory: 128Mi
+  #   limits:
+  #     memory: 128Mi
   # -- Script to run on the init container.
   # @default -- Check values.yaml.
   script: |

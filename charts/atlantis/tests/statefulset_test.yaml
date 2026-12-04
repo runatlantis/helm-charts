@@ -1674,6 +1674,32 @@ tests:
       - equal:
           path: spec.template.spec.initContainers[0].imagePullPolicy
           value: Always
+  - it: initConfig init container sets no resources by default
+    template: statefulset.yaml
+    set:
+      initConfig.enabled: true
+    asserts:
+      - notExists:
+          path: spec.template.spec.initContainers[0].resources
+  - it: initConfig init container uses the configured resources
+    template: statefulset.yaml
+    set:
+      initConfig.enabled: true
+      initConfig.resources:
+        requests:
+          cpu: 100m
+          memory: 128Mi
+        limits:
+          memory: 128Mi
+    asserts:
+      - equal:
+          path: spec.template.spec.initContainers[0].resources
+          value:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              memory: 128Mi
   - it: extraContainers rendered from a template string
     template: statefulset.yaml
     set:
