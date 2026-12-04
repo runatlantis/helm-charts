@@ -296,6 +296,7 @@ basicAuth:
 basicAuthSecretName: ""
 
 # -- Optionally specify an API secret to enable the API.
+# Atlantis v0.50.0 and later refuse to start with an API secret unless `experiments` includes `api` or `drift-detection`.
 # Check values.yaml for examples.
 api: {}
 # api:
@@ -303,6 +304,15 @@ api: {}
 
 # -- If managing secrets outside the chart for the API secret, use this variable to reference the secret name. The key containing the secret must be called 'apisecret'.
 apiSecretName: ""
+
+# -- Experimental Atlantis features to permit, set as `ATLANTIS_EXPERIMENTS` (Atlantis v0.50.0+).
+# Add `api` to use the API endpoints and `drift-detection` to use drift detection.
+# ref: https://www.runatlantis.io/docs/experiments.html.
+# Check values.yaml for examples.
+experiments: []
+# experiments:
+#   - api
+#   - drift-detection
 
 # -- Override the command field of the Atlantis container.
 command: []

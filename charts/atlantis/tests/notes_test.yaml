@@ -36,3 +36,37 @@ tests:
     asserts:
       - matchRegexRaw:
           pattern: "export NODE_PORT=.* services my-release-atlantis\\)"
+  - it: does not warn about experiments by default
+    asserts:
+      - notMatchRegexRaw:
+          pattern: "WARNING: An API secret"
+  - it: warns when api.secret is set without a permitting experiment
+    set:
+      api.secret: spongebob
+    asserts:
+      - matchRegexRaw:
+          pattern: "3\\. WARNING: An API secret is set \\(api.secret or apiSecretName\\), but experiments lists neither \"api\" nor \"drift-detection\"\\."
+  - it: warns when apiSecretName is set without a permitting experiment
+    set:
+      apiSecretName: atlantis-api
+      experiments:
+        - unrelated
+    asserts:
+      - matchRegexRaw:
+          pattern: "WARNING: An API secret"
+  - it: does not warn when the api experiment is listed
+    set:
+      api.secret: spongebob
+      experiments:
+        - api
+    asserts:
+      - notMatchRegexRaw:
+          pattern: "WARNING: An API secret"
+  - it: does not warn when the drift-detection experiment is listed
+    set:
+      apiSecretName: atlantis-api
+      experiments:
+        - drift-detection
+    asserts:
+      - notMatchRegexRaw:
+          pattern: "WARNING: An API secret"
