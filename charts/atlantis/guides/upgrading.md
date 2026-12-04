@@ -8,6 +8,24 @@ This release bumps Atlantis to [`v0.49.0`](https://github.com/runatlantis/atlant
 - 12 security advisories are fixed, and several of those fixes change behavior that existing setups may rely on.
 - `v0.47.1` shipped a breaking change without saying so: the shell-injection fix in [#6792](https://github.com/runatlantis/atlantis/issues/6792). It affects anyone upgrading from `v0.47.0` or earlier.
 
+### API users on Atlantis `v0.50.0` (chart `7.5.0` and later)
+
+Atlantis [`v0.50.0`](https://github.com/runatlantis/atlantis/releases/tag/v0.50.0) puts the API and drift detection behind a new `experiments` setting. If `api.secret` or `apiSecretName` is set, Atlantis refuses to start unless `api` or `drift-detection` is permitted:
+
+```text
+Error: api-secret requires the "api" experiment for command/lock endpoints or "drift-detection" for drift endpoints; add the matching name to experiments or remove api-secret; see https://www.runatlantis.io/versions/main/docs/experiments.html
+```
+
+From chart `7.10.0`, list the experiments you use in `experiments`:
+
+```yaml
+experiments:
+  - api
+  # - drift-detection
+```
+
+For a drift-only installation, list only `drift-detection` so that the command and lock routes stay disabled. Atlantis `v0.49.0` and earlier ignore the setting, so it is safe to keep when rolling back. See [Experiments](https://www.runatlantis.io/docs/experiments.html) for details.
+
 ## From `4.*` to `5.*`
 
 A breaking change was merged on [#304](https://github.com/runatlantis/helm-charts/pull/304).
