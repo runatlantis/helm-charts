@@ -320,7 +320,9 @@ livenessProbe:
   timeoutSeconds: 5
   successThreshold: 1
   failureThreshold: 5
-  scheme: HTTP
+  # -- Scheme for the liveness probe, `HTTP` or `HTTPS`.
+  # When empty, `HTTPS` is used if `tlsSecretName` is set (Atlantis then serves only HTTPS) and `HTTP` otherwise.
+  scheme: ""
 
 readinessProbe:
   enabled: true
@@ -332,7 +334,9 @@ readinessProbe:
   timeoutSeconds: 5
   successThreshold: 1
   failureThreshold: 5
-  scheme: HTTP
+  # -- Scheme for the readiness probe, `HTTP` or `HTTPS`.
+  # When empty, `HTTPS` is used if `tlsSecretName` is set (Atlantis then serves only HTTPS) and `HTTP` otherwise.
+  scheme: ""
 
 service:
   type: NodePort
@@ -609,6 +613,7 @@ serviceAccount:
 enableKubernetesBackend: false
 
 # -- TLS Secret Name for Atlantis pod.
+# Atlantis then serves only HTTPS, so the liveness and readiness probes use HTTPS unless their `scheme` is set.
 tlsSecretName: ""
 
 # -- Additional path (`:` separated) that will be appended to the system `PATH` environment variable.

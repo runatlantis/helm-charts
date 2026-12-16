@@ -334,6 +334,25 @@ tests:
           content:
             name: ATLANTIS_SSL_KEY_FILE
             value: /etc/tls/tls.key
+      - equal:
+          path: spec.template.spec.containers[0].livenessProbe.httpGet.scheme
+          value: HTTPS
+      - equal:
+          path: spec.template.spec.containers[0].readinessProbe.httpGet.scheme
+          value: HTTPS
+  - it: tlsSecretName keeps an explicit probe scheme
+    template: statefulset.yaml
+    set:
+      tlsSecretName: test-tls
+      livenessProbe.scheme: HTTP
+      readinessProbe.scheme: HTTP
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].livenessProbe.httpGet.scheme
+          value: HTTP
+      - equal:
+          path: spec.template.spec.containers[0].readinessProbe.httpGet.scheme
+          value: HTTP
   - it: serviceAccountSecrets
     template: statefulset.yaml
     set:
