@@ -525,6 +525,10 @@ spec:
                 name: {{ template "atlantis.apiSecretName" . }}
                 key: apisecret
           {{- end }}
+          {{- with .Values.experiments }}
+          - name: ATLANTIS_EXPERIMENTS
+            value: {{ join "," . | quote }}
+          {{- end }}
           {{- if .Values.lockingDbType }}
           - name: ATLANTIS_LOCKING_DB_TYPE
             value: {{ .Values.lockingDbType | quote }}

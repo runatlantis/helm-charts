@@ -422,6 +422,24 @@
       "type": "string",
       "description": "Name of a pre-existing Kubernetes `Secret` containing a `apisecret` key. Use this instead of `api.secret`"
     },
+    "experiments": {
+      "type": "array",
+      "description": "Experimental Atlantis features to permit, set as `ATLANTIS_EXPERIMENTS`. Requires Atlantis v0.50.0 or later.",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": [],
+      "examples": [
+        [
+          "api"
+        ],
+        [
+          "api",
+          "drift-detection"
+        ]
+      ]
+    },
     "command": {
       "type": "array",
       "description": "Override the command field of the Atlantis container"

@@ -22,3 +22,11 @@
   - gitea
   - gitlab
   - bitbucket
+{{- if and (or .Values.api .Values.apiSecretName) (not (or (has "api" .Values.experiments) (has "drift-detection" .Values.experiments))) }}
+3. WARNING: An API secret is set (api.secret or apiSecretName), but experiments lists neither "api" nor "drift-detection".
+  Atlantis v0.50.0 and later refuse to start with an API secret unless one of them is permitted.
+  Add the one you use to experiments, unless ATLANTIS_EXPERIMENTS is already set another way:
+    experiments:
+      - api
+  See https://www.runatlantis.io/docs/experiments.html
+{{- end }}

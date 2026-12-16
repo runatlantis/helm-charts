@@ -1025,6 +1025,40 @@ tests:
               secretKeyRef:
                 key: apisecret
                 name: my-release-atlantis-api
+      - notExists:
+          path: spec.template.spec.containers[0].env[?(@.name == "ATLANTIS_EXPERIMENTS")]
+  - it: apiSecret with the api experiment
+    template: statefulset.yaml
+    set:
+      api.secret: spongebob
+      experiments:
+        - api
+    asserts:
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: ATLANTIS_API_SECRET
+            valueFrom:
+              secretKeyRef:
+                key: apisecret
+                name: my-release-atlantis-api
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: ATLANTIS_EXPERIMENTS
+            value: api
+  - it: experiments are joined with commas
+    template: statefulset.yaml
+    set:
+      experiments:
+        - api
+        - drift-detection
+    asserts:
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: ATLANTIS_EXPERIMENTS
+            value: api,drift-detection
   - it: apiSecretSecretName
     template: statefulset.yaml
     set:
