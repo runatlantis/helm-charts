@@ -1361,6 +1361,11 @@
           "description": "SecurityContext configuration for the initConfig container.",
           "$ref": "#/definitions/io.k8s.api.core.v1.SecurityContext"
         },
+        "resources": {
+          "type": "object",
+          "description": "Resource requests and limits for the initConfig container.",
+          "$ref": "#/definitions/io.k8s.api.core.v1.ResourceRequirements"
+        },
         "sharedDir": {
           "type": "string",
           "description": "sharedDir is set as env var INIT_SHARED_DIR"
