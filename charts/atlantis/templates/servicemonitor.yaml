@@ -37,10 +37,10 @@ spec:
     basicAuth:
       username:
         key: username
-        name: {{ template "atlantis.fullname" . }}-basic-auth
+        name: {{ template "atlantis.basicAuthSecretName" . }}
       password:
         key: password
-        name: {{ template "atlantis.fullname" . }}-basic-auth
+        name: {{ template "atlantis.basicAuthSecretName" . }}
     {{- else if .Values.servicemonitor.auth.externalSecret.enabled }}
     basicAuth:
       username:

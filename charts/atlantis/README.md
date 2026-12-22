@@ -407,7 +407,7 @@ To run with `readOnlyRootFilesystem`, see the [read-only root filesystem guide](
 | serviceAccountSecrets | object | `{}` | To keep backwards compatibility only. Deprecated (see googleServiceAccountSecrets). To be used for mounting credential files (when using google provider). Check values.yaml for examples. |
 | servicemonitor.additionalLabels | object | `{}` | Prometheus ServiceMonitor labels. |
 | servicemonitor.auth.basicAuth | object | `{"enabled":false}` | If auth is enabled on Atlantis, use one of the following mechanism. |
-| servicemonitor.auth.basicAuth.enabled | bool | `false` | Authentication from the secret generated with the basicAuth values   this will reference the username and password keys   from the atlantis-basic-auth secret. |
+| servicemonitor.auth.basicAuth.enabled | bool | `false` | Authentication from the secret generated with the basicAuth values,   or from basicAuthSecretName when it is set.   This will reference the username and password keys of that secret. |
 | servicemonitor.auth.externalSecret.enabled | bool | `false` | Authentication based on an external secret |
 | servicemonitor.auth.externalSecret.keys | object | `{}` | Check values.yaml for examples. |
 | servicemonitor.auth.externalSecret.name | string | `""` |  |
