@@ -314,6 +314,8 @@ commonLabels: {}
 
 livenessProbe:
   enabled: true
+  # -- HTTP path for the liveness probe.
+  path: /healthz
   # -- We only need to check every 60s since Atlantis is not a high-throughput service.
   periodSeconds: 60
   initialDelaySeconds: 5
@@ -324,6 +326,9 @@ livenessProbe:
 
 readinessProbe:
   enabled: true
+  # -- HTTP path for the readiness probe.
+  # `/readyz` (Atlantis v0.44.0+) also checks the locking backend, e.g. Redis, and returns 503 when it is unreachable.
+  path: /healthz
   periodSeconds: 60
   initialDelaySeconds: 5
   timeoutSeconds: 5
@@ -848,9 +853,9 @@ servicemonitor:
   auth:
     # -- If auth is enabled on Atlantis, use one of the following mechanism.
     basicAuth:
-      # -- Authentication from the secret generated with the basicAuth values
-      #   this will reference the username and password keys
-      #   from the atlantis-basic-auth secret.
+      # -- Authentication from the secret generated with the basicAuth values,
+      #   or from basicAuthSecretName when it is set.
+      #   This will reference the username and password keys of that secret.
       enabled: false
     externalSecret:
       # -- Authentication based on an external secret
