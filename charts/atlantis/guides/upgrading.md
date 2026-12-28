@@ -4,7 +4,7 @@
 
 This release bumps Atlantis to [`v0.49.0`](https://github.com/runatlantis/atlantis/releases/tag/v0.49.0), which is a breaking release. Read its notes before upgrading:
 
-- The Docker images no longer include Terraform or OpenTofu. Set `defaultTFVersion` (and `defaultTFDistribution: opentofu` if you use OpenTofu) so Atlantis downloads the binary, or mount one into the image.
+- The Docker images no longer include Terraform or OpenTofu. Set `defaultTFVersion` (and `defaultTFDistribution: opentofu` if you use OpenTofu) so Atlantis downloads the binary, or mount one into the image. From chart `7.11.0`, rendering fails with a message when neither is configured.
 - 12 security advisories are fixed, and several of those fixes change behavior that existing setups may rely on.
 - `v0.47.1` shipped a breaking change without saying so: the shell-injection fix in [#6792](https://github.com/runatlantis/atlantis/issues/6792). It affects anyone upgrading from `v0.47.0` or earlier.
 

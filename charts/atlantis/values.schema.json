@@ -370,7 +370,7 @@
     },
     "defaultTFVersion": {
       "type": "string",
-      "description": "Default Terraform version to be used by atlantis server"
+      "description": "Default Terraform version to be used by atlantis server. Required with the default image, which does not include Terraform or OpenTofu, unless the version or the binary is provided another way."
     },
     "disableApply": {
       "type": "boolean",

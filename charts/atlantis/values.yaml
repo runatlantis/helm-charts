@@ -273,6 +273,7 @@ hideUnchangedPlanComments: false
 defaultTFDistribution: terraform
 
 # -- Sets the default terraform version to be used in atlantis server.
+# Required with the default image, which does not include Terraform or OpenTofu, unless the version or the binary is provided another way.
 # Check values.yaml for examples.
 defaultTFVersion: ""
 # Example: "0.12.0".

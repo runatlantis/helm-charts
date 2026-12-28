@@ -62,6 +62,8 @@ In order for Atlantis to start and run successfully:
 
 1. Supply a value for `orgAllowlist`, e.g. `github.com/myorg/*`.
 
+1. Set `defaultTFVersion`, e.g. `1.5.7`, so Atlantis downloads that version (for OpenTofu, also set `defaultTFDistribution: opentofu`). The default image includes neither, and Atlantis exits at startup without one. The chart refuses to render if the version is missing and no other value could provide the version or the binary.
+
 ## Additional manifests
 
 It is possible to add additional manifests into a deployment, to extend the chart. One of the reason is to deploy a manifest specific to a cloud provider ( BackendConfig on GKE for example ).

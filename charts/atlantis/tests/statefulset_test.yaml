@@ -9,6 +9,9 @@ chart:
   appVersion: test-appVersion
 release:
   name: my-release
+set:
+  # Required with the default image, see "atlantis.validateTFVersion".
+  defaultTFVersion: 1.5.7
 tests:
   - it: default values
     template: statefulset.yaml
@@ -131,6 +134,8 @@ tests:
           value:
             - name: PATH
               value: /plugins:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+            - name: ATLANTIS_DEFAULT_TF_VERSION
+              value: 1.5.7
             - name: ATLANTIS_DEFAULT_TF_DISTRIBUTION
               value: terraform
             - name: ATLANTIS_DATA_DIR
@@ -200,6 +205,8 @@ tests:
           value:
             - name: PATH
               value: /plugins:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+            - name: ATLANTIS_DEFAULT_TF_VERSION
+              value: 1.5.7
             - name: ATLANTIS_DEFAULT_TF_DISTRIBUTION
               value: terraform
             - name: ATLANTIS_DATA_DIR
@@ -1352,6 +1359,8 @@ tests:
           value:
             - name: PATH
               value: /foo:/bar:/plugins:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+            - name: ATLANTIS_DEFAULT_TF_VERSION
+              value: 1.5.7
             - name: ATLANTIS_DEFAULT_TF_DISTRIBUTION
               value: terraform
             - name: ATLANTIS_DATA_DIR
@@ -1436,6 +1445,8 @@ tests:
           value:
             - name: PATH
               value: /home/atlantis:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+            - name: ATLANTIS_DEFAULT_TF_VERSION
+              value: 1.5.7
             - name: ATLANTIS_DEFAULT_TF_DISTRIBUTION
               value: terraform
             - name: ATLANTIS_DATA_DIR
@@ -1455,6 +1466,8 @@ tests:
           value:
             - name: PATH
               value: /foo:/bar:/home/atlantis:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+            - name: ATLANTIS_DEFAULT_TF_VERSION
+              value: 1.5.7
             - name: ATLANTIS_DEFAULT_TF_DISTRIBUTION
               value: terraform
             - name: ATLANTIS_DATA_DIR
