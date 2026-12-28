@@ -737,7 +737,7 @@
         "integer",
         "null"
       ],
-      "description": "Set terminationGracePeriodSeconds for the StatefulSet."
+      "description": "Termination grace period in seconds. Atlantis waits for running pull request commands on SIGTERM, and is killed after this time. Set to null to use the Kubernetes default."
     },
     "ingress": {
       "type": "object",
