@@ -358,7 +358,7 @@ To run with `readOnlyRootFilesystem`, see the [read-only root filesystem guide](
 | podDisruptionBudget.maxUnavailable | string | `""` | Maximum number or percentage of pods that can be unavailable. When set, it takes precedence over minAvailable. Mutually exclusive with minAvailable. |
 | podDisruptionBudget.minAvailable | int | `1` | Minimum number or percentage of pods that must remain available. Used when maxUnavailable is not set. Mutually exclusive with maxUnavailable. |
 | podMonitor | object | `{"enabled":false,"interval":"30s","metricRelabeling":[]}` | Enable this if you're using Google Managed Prometheus. |
-| podTemplate.annotations | object | `{}` | Check values.yaml for examples. |
+| podTemplate.annotations | object | `{}` | Annotations for the Atlantis pod. Values may contain Go template directives (evaluated via tpl). Check values.yaml for examples. |
 | podTemplate.labels | object | `{}` |  |
 | readinessProbe.enabled | bool | `true` |  |
 | readinessProbe.failureThreshold | int | `5` |  |
