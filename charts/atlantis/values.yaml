@@ -851,9 +851,9 @@ servicemonitor:
   auth:
     # -- If auth is enabled on Atlantis, use one of the following mechanism.
     basicAuth:
-      # -- Authentication from the secret generated with the basicAuth values
-      #   this will reference the username and password keys
-      #   from the atlantis-basic-auth secret.
+      # -- Authentication from the secret generated with the basicAuth values,
+      #   or from basicAuthSecretName when it is set.
+      #   This will reference the username and password keys of that secret.
       enabled: false
     externalSecret:
       # -- Authentication based on an external secret
