@@ -433,7 +433,7 @@ To run with `readOnlyRootFilesystem`, see the [read-only root filesystem guide](
 | statefulSet.shareProcessNamespace | bool | `false` | Option to share process namespace with atlantis container. |
 | statefulSet.updateStrategy | object | `{}` |  |
 | storageClassName | string | `""` | DEPRECATED - Storage class name for Atlantis disk. |
-| terminationGracePeriodSeconds | int | default depends on the kubernetes version. | Optionally customize the termination grace period in seconds. |
+| terminationGracePeriodSeconds | int | `3600` | Termination grace period in seconds. On SIGTERM, Atlantis stops accepting new pull request commands and waits for the running ones to finish, then exits. Anything still running after this time is killed, which can leave state locks behind or an apply half done, so keep it longer than your longest apply. An idle Atlantis exits right away. Set to null to use the Kubernetes default (30 seconds). |
 | terraformrc | string | `""` | Terraform CLI configuration file mounted at `~/.terraformrc`, e.g. to authenticate with private module registries or to use a provider network mirror. OpenTofu also reads this file when `~/.tofurc` does not exist. Do not combine with `--tfe-token` (`ATLANTIS_TFE_TOKEN`): Atlantis then writes its own `~/.terraformrc` and fails to start if the file has different contents. Add a `credentials` block here instead. Check values.yaml for examples. |
 | terraformrcSecretName | string | `""` | If managing secrets outside the chart for the terraformrc file, use this variable to reference the secret name. Mutually exclusive with `terraformrc`. The key containing the file contents must be called 'terraformrc'. |
 | test.annotations | object | `{}` |  |

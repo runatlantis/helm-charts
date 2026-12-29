@@ -71,8 +71,9 @@ tests:
       - equal:
           path: spec.template.spec.automountServiceAccountToken
           value: true
-      - notExists:
+      - equal:
           path: spec.template.spec.terminationGracePeriodSeconds
+          value: 3600
       - equal:
           path: spec.template.spec.securityContext
           value:
@@ -1342,6 +1343,13 @@ tests:
       - equal:
           path: spec.template.spec.terminationGracePeriodSeconds
           value: 30
+  - it: terminationGracePeriodSeconds null uses the Kubernetes default
+    template: statefulset.yaml
+    set:
+      terminationGracePeriodSeconds: null
+    asserts:
+      - notExists:
+          path: spec.template.spec.terminationGracePeriodSeconds
   - it: extraPath
     template: statefulset.yaml
     set:
@@ -1500,7 +1508,7 @@ tests:
             command:
               - /bin/sh
               - -c
-              - while pgrep -x "terraform|tofu|terragrunt" > /dev/null; do sleep 1; done
+              - while pgrep "terraform|tofu|terragrunt" > /dev/null; do sleep 1; done
     asserts:
       - equal:
           path: spec.template.spec.containers[0].lifecycle
@@ -1510,7 +1518,7 @@ tests:
                 command:
                   - /bin/sh
                   - -c
-                  - while pgrep -x "terraform|tofu|terragrunt" > /dev/null; do sleep 1; done
+                  - while pgrep "terraform|tofu|terragrunt" > /dev/null; do sleep 1; done
   - it: loadEnvFromSecrets and loadEnvFromConfigMaps
     template: statefulset.yaml
     set:
