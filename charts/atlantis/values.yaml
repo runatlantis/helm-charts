@@ -733,6 +733,15 @@ initConfig:
   sizeLimit: 300Mi
   # -- Security context for the container.
   containerSecurityContext: {}
+  # -- Resources for the init-config container, e.g. when a ResourceQuota requires every container to set cpu and memory.
+  # Check values.yaml for examples.
+  resources: {}
+  # resources:
+  #   requests:
+  #     cpu: 100m
+  #     memory: 128Mi
+  #   limits:
+  #     memory: 128Mi
   # -- Script to run on the init container.
   # @default -- Check values.yaml.
   script: |
@@ -902,18 +911,23 @@ redisSecretName: ""
 # -- Key within the existing Redis secret that contains the password value.
 redisSecretPasswordKey: password
 
-# -- (int) Optionally customize the termination grace period in seconds.
-# @default -- default depends on the kubernetes version.
-terminationGracePeriodSeconds:
-# terminationGracePeriodSeconds: 300
+# -- Termination grace period in seconds. On SIGTERM, Atlantis stops accepting new pull request commands
+# and waits for the running ones to finish, then exits. Anything still running after this time is killed,
+# which can leave state locks behind or an apply half done, so keep it longer than your longest apply.
+# An idle Atlantis exits right away. Set to null to use the Kubernetes default (30 seconds).
+terminationGracePeriodSeconds: 3600
 
 # -- Set lifecycle hooks.
 # https://kubernetes.io/docs/tasks/configure-pod-container/attach-handler-lifecycle-event/.
 lifecycle: {}
+# Atlantis already waits for pull request commands on SIGTERM (see terminationGracePeriodSeconds), so they don't need a
+# preStop hook. It doesn't wait for runs started through its API. If you use the API, this hook waits for any running
+# Terraform, OpenTofu or Terragrunt process. New requests stop reaching Atlantis once the pod starts terminating, since
+# it's removed from the Kubernetes Service. The hook only waits for runs already in progress.
 # lifecycle:
 #   preStop:
 #     exec:
 #       command:
 #         - /bin/sh
 #         - -c
-#         - while pgrep -x "terraform|tofu|terragrunt" > /dev/null; do sleep 1; done
+#         - while pgrep "terraform|tofu|terragrunt" > /dev/null; do sleep 1; done
