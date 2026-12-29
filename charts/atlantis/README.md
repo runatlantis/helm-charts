@@ -327,6 +327,7 @@ To run with `readOnlyRootFilesystem`, see the [read-only root filesystem guide](
 | initConfig.enabled | bool | `false` | Install providers/plugins into a path shared with the Atlantis pod. |
 | initConfig.image | string | `"alpine:latest"` |  |
 | initConfig.pullPolicy | string | `"IfNotPresent"` |  |
+| initConfig.resources | object | `{}` | Resources for the init-config container, e.g. when a ResourceQuota requires every container to set cpu and memory. Check values.yaml for examples. |
 | initConfig.script | string | Check values.yaml. | Script to run on the init container. |
 | initConfig.sharedDir | string | `"/plugins"` | SharedDir is set as env var INIT_SHARED_DIR. |
 | initConfig.sharedDirReadOnly | bool | `true` |  |

@@ -228,6 +228,10 @@ spec:
           {{- if .Values.initConfig.containerSecurityContext }}
           securityContext: {{- toYaml .Values.initConfig.containerSecurityContext | nindent 12 }}
           {{- end }}
+          {{- with .Values.initConfig.resources }}
+          resources:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
         {{- end }}
       {{- end }}
       containers:
