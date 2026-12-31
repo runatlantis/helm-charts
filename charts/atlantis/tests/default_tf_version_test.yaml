@@ -1,0 +1,117 @@
+---
+suite: test the defaultTFVersion check
+templates:
+  - configmap-config.yaml
+  - configmap-init-config.yaml
+  - configmap-repo-config.yaml
+  - statefulset.yaml
+release:
+  name: my-release
+tests:
+  - it: fails with the default values
+    template: statefulset.yaml
+    asserts:
+      - failedTemplate:
+          errorPattern: "defaultTFVersion is required"
+  - it: fails when only unrelated values are set
+    template: statefulset.yaml
+    set:
+      environment:
+        ATLANTIS_DEFAULT_TF_DISTRIBUTION: opentofu
+      extraArgs:
+        - --disable-autoplan
+      config: |
+        webhooks: []
+    asserts:
+      - failedTemplate:
+          errorPattern: "defaultTFVersion is required"
+  - it: renders with defaultTFVersion
+    template: statefulset.yaml
+    set:
+      defaultTFVersion: 1.5.7
+    asserts: &renders
+      - isKind:
+          of: StatefulSet
+  - it: renders with the version in environment
+    template: statefulset.yaml
+    set:
+      environment:
+        ATLANTIS_DEFAULT_TF_VERSION: 1.5.7
+    asserts: *renders
+  - it: renders with the version in environmentRaw
+    template: statefulset.yaml
+    set:
+      environmentRaw:
+        - name: ATLANTIS_DEFAULT_TF_VERSION
+          value: 1.5.7
+    asserts: *renders
+  - it: renders with the version in environmentSecrets
+    template: statefulset.yaml
+    set:
+      environmentSecrets:
+        - name: ATLANTIS_DEFAULT_TF_VERSION
+          secretKeyRef:
+            name: tf
+            key: version
+    asserts: *renders
+  - it: renders with the version in config
+    template: statefulset.yaml
+    set:
+      config: |
+        default-tf-version: 1.5.7
+    asserts: *renders
+  - it: renders with the version in extraArgs
+    template: statefulset.yaml
+    set:
+      extraArgs:
+        - --default-tf-version=1.5.7
+    asserts: *renders
+  - it: renders when a Secret may provide the version
+    template: statefulset.yaml
+    set:
+      loadEnvFromSecrets:
+        - atlantis-env
+    asserts: *renders
+  - it: renders when a ConfigMap may provide the version
+    template: statefulset.yaml
+    set:
+      loadEnvFromConfigMaps:
+        - atlantis-env
+    asserts: *renders
+  - it: renders with a custom command
+    template: statefulset.yaml
+    set:
+      command:
+        - /start.sh
+    asserts: *renders
+  - it: renders when a volume mount may provide the binary
+    template: statefulset.yaml
+    set:
+      extraVolumeMounts:
+        - name: tools
+          mountPath: /usr/local/bin/terraform
+          subPath: terraform
+    asserts: *renders
+  - it: renders when extraPath may provide the binary
+    template: statefulset.yaml
+    set:
+      extraPath: /atlantis-data/bin
+    asserts: *renders
+  - it: renders when initConfig may install the binary
+    template: statefulset.yaml
+    set:
+      initConfig:
+        enabled: true
+    asserts: *renders
+  - it: renders with a custom image repository
+    template: statefulset.yaml
+    set:
+      image:
+        repository: example.com/atlantis
+    asserts: *renders
+  - it: renders with a custom image tag
+    template: statefulset.yaml
+    set:
+      image:
+        tag: v0.48.0
+    asserts: *renders

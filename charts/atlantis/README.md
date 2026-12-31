@@ -69,6 +69,8 @@ In order for Atlantis to start and run successfully:
 
 1. Supply a value for `orgAllowlist`, e.g. `github.com/myorg/*`.
 
+1. Set `defaultTFVersion`, e.g. `1.5.7`, so Atlantis downloads that version (for OpenTofu, also set `defaultTFDistribution: opentofu`). The default image includes neither, and Atlantis exits at startup without one. The chart refuses to render if the version is missing and no other value could provide the version or the binary.
+
 ## Additional manifests
 
 It is possible to add additional manifests into a deployment, to extend the chart. One of the reason is to deploy a manifest specific to a cloud provider ( BackendConfig on GKE for example ).
@@ -278,7 +280,7 @@ To run with `readOnlyRootFilesystem`, see the [read-only root filesystem guide](
 | customPem | string | `""` | Allows to override the /etc/ssl/certs/ca-certificates.cer with your custom one. You have to create a secret with the specified name. |
 | dataStorage | string | `""` | DEPRECATED - Disk space available to check out repositories. Example: 5Gi. |
 | defaultTFDistribution | string | `"terraform"` | Sets the default terraform distribution to use. Can be set to terraform or opentofu. |
-| defaultTFVersion | string | `""` | Sets the default terraform version to be used in atlantis server. Check values.yaml for examples. |
+| defaultTFVersion | string | `""` | Sets the default terraform version to be used in atlantis server. Required with the default image, which does not include Terraform or OpenTofu, unless the version or the binary is provided another way. Check values.yaml for examples. |
 | disableApply | bool | `false` | Disables running `atlantis apply` regardless of which flags are sent with it. |
 | disableApplyAll | bool | `false` | Disables running `atlantis apply` without any flags. |
 | disableRepoLocking | bool | `false` | Stops atlantis locking projects and or workspaces when running terraform. |

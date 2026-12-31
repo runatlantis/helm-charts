@@ -218,3 +218,19 @@ The full manifest carries the helm.sh/chart label, which changes on every chart 
 {{- define "atlantis.configMapOrSecretContentHash" -}}
 {{ pick (include (print .ctx.Template.BasePath .name) .ctx | fromYaml) "data" "stringData" | toYaml | sha256sum }}
 {{- end -}}
+
+{{/*
+Fail early when Atlantis can't start because it has no Terraform/OpenTofu.
+Only checks the chart's own default image, and only when no other value could
+provide the version (env, config, args, command) or the binary (mounts, PATH).
+*/}}
+{{- define "atlantis.validateTFVersion" -}}
+{{- $v := .Values -}}
+{{- $defaultImage := and (eq $v.image.repository "ghcr.io/runatlantis/atlantis") (not $v.image.tag) -}}
+{{- $versionSources := toJson (list $v.environment $v.environmentRaw $v.environmentSecrets $v.config $v.extraArgs) | lower -}}
+{{- $versionElsewhere := or $v.loadEnvFromSecrets $v.loadEnvFromConfigMaps $v.command (regexMatch "default[-_]tf[-_]version" $versionSources) -}}
+{{- $binaryElsewhere := or $v.extraVolumeMounts $v.extraPath $v.initConfig.enabled -}}
+{{- if and $defaultImage (not (or $v.defaultTFVersion $versionElsewhere $binaryElsewhere)) -}}
+{{- fail "defaultTFVersion is required: the Atlantis image doesn't include Terraform or OpenTofu since v0.49.0, so Atlantis can't start without it. Set defaultTFVersion (and defaultTFDistribution=opentofu for OpenTofu), or use a custom image that includes the binary." -}}
+{{- end -}}
+{{- end -}}

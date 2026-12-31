@@ -7,6 +7,9 @@ github:
   token: bar
   secret: baz
 
+# The default image does not include Terraform or OpenTofu.
+defaultTFVersion: 1.5.7
+
 service:
   annotations:
     serviceAnnotation1: value1
