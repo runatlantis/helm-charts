@@ -358,10 +358,13 @@ service:
   sessionAffinityConfig: null
 
 podTemplate:
-  # -- Check values.yaml for examples.
+  # -- Annotations for the Atlantis pod. Values may contain Go template directives
+  # (evaluated via tpl). Check values.yaml for examples.
   annotations: {}
   # annotations:
   #   iam.amazonaws.com/role: role-arn # kube2iam example.
+  #   example.com/release: '{{ .Release.Name }}'
+
   labels: {}
 
 statefulSet:
@@ -593,7 +596,7 @@ serviceAccount:
   # -- Specifies whether a ServiceAccount should be created.
   create: true
   # -- Set the `automountServiceAccountToken` field on the pod template spec.
-  # -- If false, no kubernetes service account token will be mounted to the pod.
+  # If false, no kubernetes service account token will be mounted to the pod.
   mount: true
   # -- The name of the ServiceAccount to use.
   # If not set and create is true, a name is generated using the fullname template.
