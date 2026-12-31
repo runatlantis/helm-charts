@@ -1268,6 +1268,25 @@ tests:
       - equal:
           path: spec.template.metadata.annotations["iam.amazonaws.com/role"]
           value: arn:aws:iam::123456789123:role/atlantis-role
+  - it: podTemplate annotations rendered from a template string
+    template: statefulset.yaml
+    set:
+      atlantisUrl: https://atlantis.example.com
+      podTemplate:
+        annotations:
+          release: "{{ .Release.Name }}"
+          url: "{{ .Values.atlantisUrl }}"
+          plain: value
+    asserts:
+      - equal:
+          path: spec.template.metadata.annotations.release
+          value: my-release
+      - equal:
+          path: spec.template.metadata.annotations.url
+          value: https://atlantis.example.com
+      - equal:
+          path: spec.template.metadata.annotations.plain
+          value: value
   - it: Statefulset annotations
     template: statefulset.yaml
     set:
