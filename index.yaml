@@ -3,6 +3,28 @@ entries:
   atlantis:
   - apiVersion: v1
     appVersion: v0.50.0
+    created: "2026-12-31T12:10:33.609961424Z"
+    description: A Helm chart for Atlantis https://www.runatlantis.io
+    digest: f42cb2f3c9d220e497a7ae99d38a4e8ff3c647338543d8352b5d80c2303435f7
+    home: https://www.runatlantis.io
+    icon: https://www.runatlantis.io/hero.png
+    keywords:
+    - terraform
+    maintainers:
+    - name: lkysow
+    - name: jamengual
+    - name: chenrui333
+    - name: nitrocode
+    - name: genpage
+    - name: gmartinez-sisti
+    name: atlantis
+    sources:
+    - https://github.com/runatlantis/atlantis
+    urls:
+    - https://github.com/runatlantis/helm-charts/releases/download/atlantis-7.13.0/atlantis-7.13.0.tgz
+    version: 7.13.0
+  - apiVersion: v1
+    appVersion: v0.50.0
     created: "2026-12-29T14:50:51.356117083Z"
     description: A Helm chart for Atlantis https://www.runatlantis.io
     digest: 80a8b158aefb6abec5a3388fa0d0bb4baa8b7f8afa4084d4d429c204ceca92cd
@@ -4369,4 +4391,4 @@ entries:
     urls:
     - https://github.com/runatlantis/helm-charts/releases/download/atlantis-3.12.4/atlantis-3.12.4.tgz
     version: 3.12.4
-generated: "2026-12-29T14:50:51.356589253Z"
+generated: "2026-12-31T12:10:33.610541937Z"
