@@ -737,7 +737,7 @@
         "integer",
         "null"
       ],
-      "description": "Set terminationGracePeriodSeconds for the StatefulSet."
+      "description": "Termination grace period in seconds. Atlantis waits for running pull request commands on SIGTERM, and is killed after this time. Set to null to use the Kubernetes default."
     },
     "ingress": {
       "type": "object",
@@ -1364,6 +1364,11 @@
           "type": "object",
           "description": "SecurityContext configuration for the initConfig container.",
           "$ref": "#/definitions/io.k8s.api.core.v1.SecurityContext"
+        },
+        "resources": {
+          "type": "object",
+          "description": "Resource requests and limits for the initConfig container.",
+          "$ref": "#/definitions/io.k8s.api.core.v1.ResourceRequirements"
         },
         "sharedDir": {
           "type": "string",
